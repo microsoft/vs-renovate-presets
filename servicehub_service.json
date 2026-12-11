@@ -3,7 +3,7 @@
 	"description": "Limits NuGet package updates offered to those appropriate for ServiceHub services.",
 	"extends": [
 		"github>microsoft/vs-renovate-presets:vs_main_dependencies",
-		"github>microsoft/vs-renovate-presets:dotnet_packages_below(9)"
+		"github>microsoft/vs-renovate-presets:dotnet_packages_below(11)"
 	],
 	"packageRules": []
 }
