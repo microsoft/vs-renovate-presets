@@ -51,7 +51,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=11.0.0",
       "matchPackageNames": [
         "Microsoft.Bcl.AsyncInterfaces"
       ]
@@ -135,13 +135,13 @@
       ]
     },
     {
-      "allowedVersions": "<=18.11.30",
+      "allowedVersions": "<=18.11.32",
       "matchPackageNames": [
         "Microsoft.Developer.IdentityService.Client"
       ]
     },
     {
-      "allowedVersions": "<=18.11.30",
+      "allowedVersions": "<=18.11.32",
       "matchPackageNames": [
         "Microsoft.Developer.IdentityService.Core"
       ]
@@ -339,7 +339,7 @@
       ]
     },
     {
-      "allowedVersions": "<=4.6.19667",
+      "allowedVersions": "<=4.6.19675",
       "matchPackageNames": [
         "Microsoft.ServiceHub.Client"
       ]
@@ -357,13 +357,13 @@
       ]
     },
     {
-      "allowedVersions": "<=4.6.19667",
+      "allowedVersions": "<=4.6.19675",
       "matchPackageNames": [
         "Microsoft.ServiceHub.HostLib"
       ]
     },
     {
-      "allowedVersions": "<=4.6.19667",
+      "allowedVersions": "<=4.6.19675",
       "matchPackageNames": [
         "Microsoft.ServiceHub.HostStub"
       ]
@@ -393,13 +393,13 @@
       ]
     },
     {
-      "allowedVersions": "<=18.11.30",
+      "allowedVersions": "<=18.11.32",
       "matchPackageNames": [
         "Microsoft.VisualStudio.LicenseManagement.Interop"
       ]
     },
     {
-      "allowedVersions": "<=18.11.30",
+      "allowedVersions": "<=18.11.32",
       "matchPackageNames": [
         "Microsoft.VisualStudio.OnlineLicensing"
       ]
@@ -501,7 +501,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=11.0.0",
       "matchPackageNames": [
         "System.Collections.Immutable"
       ]
@@ -867,7 +867,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=11.0.0",
       "matchPackageNames": [
         "System.Threading.Channels"
       ]
