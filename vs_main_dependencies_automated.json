@@ -57,13 +57,19 @@
       ]
     },
     {
+      "allowedVersions": "<=10.0.16",
+      "matchPackageNames": [
+        "Microsoft.Bcl.Cryptography"
+      ]
+    },
+    {
       "allowedVersions": "<=6.0.0",
       "matchPackageNames": [
         "Microsoft.Bcl.HashCode"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Bcl.Memory"
       ]
@@ -135,13 +141,13 @@
       ]
     },
     {
-      "allowedVersions": "<=18.11.32",
+      "allowedVersions": "<=18.11.43",
       "matchPackageNames": [
         "Microsoft.Developer.IdentityService.Client"
       ]
     },
     {
-      "allowedVersions": "<=18.11.32",
+      "allowedVersions": "<=18.11.43",
       "matchPackageNames": [
         "Microsoft.Developer.IdentityService.Core"
       ]
@@ -171,115 +177,115 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Configuration.Abstractions"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Configuration.Binder"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Configuration"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.DependencyInjection.Abstractions"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.DependencyInjection"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.DependencyModel"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Diagnostics.Abstractions"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.FileProviders.Abstractions"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.FileSystemGlobbing"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Hosting.Abstractions"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Http"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Logging.Abstractions"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Logging.Configuration"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Logging.Console"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Logging"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.ObjectPool"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Options.ConfigurationExtensions"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Options"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "Microsoft.Extensions.Primitives"
       ]
@@ -315,7 +321,7 @@
       ]
     },
     {
-      "allowedVersions": "<=8.16.0",
+      "allowedVersions": "<=8.25.0",
       "matchPackageNames": [
         "Microsoft.IdentityModel.Abstractions"
       ]
@@ -339,7 +345,7 @@
       ]
     },
     {
-      "allowedVersions": "<=4.6.19675",
+      "allowedVersions": "<=4.6.19682",
       "matchPackageNames": [
         "Microsoft.ServiceHub.Client"
       ]
@@ -357,13 +363,13 @@
       ]
     },
     {
-      "allowedVersions": "<=4.6.19675",
+      "allowedVersions": "<=4.6.19682",
       "matchPackageNames": [
         "Microsoft.ServiceHub.HostLib"
       ]
     },
     {
-      "allowedVersions": "<=4.6.19675",
+      "allowedVersions": "<=4.6.19682",
       "matchPackageNames": [
         "Microsoft.ServiceHub.HostStub"
       ]
@@ -375,7 +381,7 @@
       ]
     },
     {
-      "allowedVersions": "<=18.9.114",
+      "allowedVersions": "<=18.9.142",
       "matchPackageNames": [
         "Microsoft.VisualStudio.Composition.Analyzers"
       ]
@@ -387,19 +393,19 @@
       ]
     },
     {
-      "allowedVersions": "<=18.9.114",
+      "allowedVersions": "<=18.9.142",
       "matchPackageNames": [
         "Microsoft.VisualStudio.Composition"
       ]
     },
     {
-      "allowedVersions": "<=18.11.32",
+      "allowedVersions": "<=18.11.43",
       "matchPackageNames": [
         "Microsoft.VisualStudio.LicenseManagement.Interop"
       ]
     },
     {
-      "allowedVersions": "<=18.11.32",
+      "allowedVersions": "<=18.11.43",
       "matchPackageNames": [
         "Microsoft.VisualStudio.OnlineLicensing"
       ]
@@ -495,7 +501,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.CodeDom"
       ]
@@ -519,43 +525,43 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.ComponentModel.Composition"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Composition.AttributedModel"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Composition.Convention"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Composition.Hosting"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Composition.Runtime"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Composition.TypedParts"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Composition"
       ]
@@ -579,7 +585,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Diagnostics.DiagnosticSource"
       ]
@@ -603,19 +609,19 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Drawing.Common"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Formats.Asn1"
       ]
     },
     {
-      "allowedVersions": "<=8.16.0",
+      "allowedVersions": "<=8.25.0",
       "matchPackageNames": [
         "System.IdentityModel.Tokens.Jwt"
       ]
@@ -657,19 +663,19 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.IO.Hashing"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.IO.Packaging"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.IO.Pipelines"
       ]
@@ -699,7 +705,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Net.Http.Json"
       ]
@@ -729,13 +735,13 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Reflection.Metadata"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Reflection.MetadataLoadContext"
       ]
@@ -747,7 +753,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Resources.Extensions"
       ]
@@ -795,7 +801,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Security.Cryptography.Pkcs"
       ]
@@ -807,7 +813,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Security.Cryptography.ProtectedData"
       ]
@@ -819,7 +825,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Security.Cryptography.Xml"
       ]
@@ -843,25 +849,25 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Text.Encoding.CodePages"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Text.Encodings.Web"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Text.Json"
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Threading.AccessControl"
       ]
@@ -873,7 +879,7 @@
       ]
     },
     {
-      "allowedVersions": "<=10.0.15",
+      "allowedVersions": "<=10.0.16",
       "matchPackageNames": [
         "System.Threading.Tasks.Dataflow"
       ]
