@@ -1,0 +1,69 @@
+name: 📦 Update VS dependency baseline
+
+# VS official builds publish Microsoft.VisualStudio.Renovate.Baseline to the public vs-impl feed.
+# This workflow copies vs_main_dependencies_automated.json from the latest version of that package
+# and commits it directly to the default branch. It pushes as a GitHub App, which the branch ruleset
+# exempts from the pull request requirement. See the README for setup.
+
+on:
+  schedule:
+  - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets create-github-app-token authenticate with OIDC when no private key is configured
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update baseline
+    if: github.repository == 'microsoft/vs-renovate-presets'
+    runs-on: ubuntu-latest
+    steps:
+    - name: 🔑 Get GitHub App token
+      id: app
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        client-id: ${{ vars.VS_BASELINE_APP_CLIENT_ID }}
+        private-key: ${{ secrets.VS_BASELINE_APP_PRIVATE_KEY }}
+        permission-contents: write
+
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        token: ${{ steps.app.outputs.token }}
+
+    - name: ⬇️ Copy preset from the latest baseline package
+      id: generate
+      shell: pwsh
+      run: |
+        $version = ./.github/scripts/Update-VSBaseline.ps1
+        if ($version -and (git status --porcelain)) {
+          "version=$version" >> $env:GITHUB_OUTPUT
+        } else {
+          Write-Output "The preset is already up to date."
+        }
+
+    - name: 🧪 renovate-config-validator
+      if: steps.generate.outputs.version
+      run: npx --yes --package renovate -- renovate-config-validator --strict vs_main_dependencies_automated.json
+
+    - name: ⬆️ Commit
+      if: steps.generate.outputs.version
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ steps.app.outputs.token }}
+        APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        VERSION: ${{ steps.generate.outputs.version }}
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $PSNativeCommandUseErrorActionPreference = $true
+        $bot = "$env:APP_SLUG[bot]"
+        $id = gh api "/users/$bot" --jq .id
+        git config user.name $bot
+        git config user.email "$id+$bot@users.noreply.github.com"
+        git commit -am "Update VS dependency versions to baseline $env:VERSION"
+        git push

@@ -45,6 +45,24 @@ A good starting point renovate.json file for Visual Studio components built with
 }
 ```
 
+## VS dependency baseline
+
+`vs_main_dependencies_automated.json` caps each package that ships in Visual Studio at the version VS `main` uses.
+Don't edit it by hand.
+
+VS official builds publish the `Microsoft.VisualStudio.Renovate.Baseline` package, versioned with VS, to the public
+[vs-impl feed](https://dev.azure.com/azure-public/vside/_artifacts/feed/vs-impl). The package contains this preset file.
+The [update workflow](.github/workflows/update_vs_baseline.yml) checks the feed every hour, copies the file from the
+latest package with [Update-VSBaseline.ps1](.github/scripts/Update-VSBaseline.ps1), and commits any change straight to `main`.
+To change which packages are included, edit the package's allowlist in the VS repo.
+
+The workflow pushes as a GitHub App so `main` can still require pull requests from everyone else. One-time setup:
+
+1. Create or reuse a GitHub App owned by the `microsoft` org with **Contents: Read and write** repository permission, and install it on this repo.
+2. Set the repository variable `VS_BASELINE_APP_CLIENT_ID` to the app's client ID.
+   If the app isn't private to the org, also store its private key in the `VS_BASELINE_APP_PRIVATE_KEY` secret.
+3. In a branch ruleset for `main` that requires pull requests, add the app to the bypass list.
+
 ## Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
