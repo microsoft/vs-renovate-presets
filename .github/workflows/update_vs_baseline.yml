@@ -1,0 +1,109 @@
+name: 📦 Update VS dependency baseline
+
+# VS official builds publish Microsoft.VisualStudio.Renovate.Baseline to the public vs-impl feed.
+# This workflow copies vs_main_dependencies_automated.json from the latest version of that package
+# and commits it directly to main. It pushes as a GitHub App, which the main branch ruleset
+# lets bypass its rules. See the README for setup.
+#
+# The package is downloaded and validated in a read-only job. The App token is only created in the
+# publish job, which commits the already-validated file and runs no third-party code.
+
+on:
+  schedule:
+  - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate baseline
+    if: github.repository == 'microsoft/vs-renovate-presets' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.generate.outputs.version }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: ⬇️ Copy preset from the latest baseline package
+      id: generate
+      shell: pwsh
+      run: |
+        $version = ./.github/scripts/Update-VSBaseline.ps1
+        if ($version -and (git status --porcelain)) {
+          "version=$version" >> $env:GITHUB_OUTPUT
+        } else {
+          Write-Output "The preset is already up to date."
+        }
+
+    - name: 🧪 renovate-config-validator
+      if: steps.generate.outputs.version
+      run: npx --yes --package renovate@45.50.1 -- renovate-config-validator --strict vs_main_dependencies_automated.json
+
+    - name: 📤 Upload validated preset
+      if: steps.generate.outputs.version
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: vs-baseline
+        path: vs_main_dependencies_automated.json
+        if-no-files-found: error
+        retention-days: 1
+
+  publish:
+    name: Publish baseline
+    needs: generate
+    if: needs.generate.outputs.version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets create-github-app-token authenticate with OIDC when no private key is configured
+    steps:
+    - name: 🔑 Get GitHub App token
+      id: app
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        client-id: ${{ vars.VS_BASELINE_APP_CLIENT_ID }}
+        private-key: ${{ secrets.VS_BASELINE_APP_PRIVATE_KEY }}
+        permission-contents: write
+
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: main
+        token: ${{ steps.app.outputs.token }}
+
+    - name: 📥 Download validated preset
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: vs-baseline
+        path: ${{ runner.temp }}/vs-baseline
+
+    - name: ⬆️ Commit
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ steps.app.outputs.token }}
+        APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        VERSION: ${{ needs.generate.outputs.version }}
+        PRESET: ${{ runner.temp }}/vs-baseline/vs_main_dependencies_automated.json
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $PSNativeCommandUseErrorActionPreference = $true
+        Copy-Item $env:PRESET vs_main_dependencies_automated.json -Force
+        if (!(git status --porcelain)) {
+          Write-Output "The preset is already up to date."
+          return
+        }
+
+        $bot = "$env:APP_SLUG[bot]"
+        $id = gh api "/users/$bot" --jq .id
+        git config user.name $bot
+        git config user.email "$id+$bot@users.noreply.github.com"
+        git commit -am "Update VS dependency versions to baseline $env:VERSION"
+        git push origin HEAD:main
